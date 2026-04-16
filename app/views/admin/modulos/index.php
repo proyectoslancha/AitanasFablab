@@ -311,12 +311,14 @@ document.addEventListener('DOMContentLoaded', function() {
             
             this.disabled = true;
             
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            
             fetch('<?= BASE_URL ?>/modulos/toggle', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
                 },
-                body: `modulo=${moduleName}&estado=${state}`
+                body: `modulo=${moduleName}&estado=${state}&csrf_token=${encodeURIComponent(csrfToken)}`
             })
             .then(response => response.json())
             .then(data => {

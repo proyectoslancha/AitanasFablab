@@ -1,0 +1,10 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /aitanasfablab/
+    
+    # Si el archivo existe, servirlo directamente
+    RewriteCond %{REQUEST_FILENAME} !-f
+    
+    # De lo contrario, rutear a index.php
+    RewriteRule ^(.*)$ public/index.php?url=$1 [QSA,L]
+</IfModule>
